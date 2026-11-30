@@ -245,6 +245,25 @@ span multiple lines.}}
 {{inline{name custom} text}}
 ```
 
+### Fill-in Fields
+
+Use the lowercase `fillin` keyword for Akoma Ntoso `<fillIn>` elements. Fields can be empty or contain text and nested
+inline markup (although how that is displayed is unclear), including other fields:
+
+```
+Name: {{fillin}}
+Date: {{fillin{width 3em}}}
+{{fillin Name}}
+{{fillin{width 8em} **Name**}}
+{{fillin.required{width 25%|title Applicant} {{fillin First}} //Last//}}
+```
+
+Classes and attributes use the normal inline syntax. `width` is an optional string preserved as authored; Bluebell does
+not interpret its units or decide how a field is displayed. Content and surrounding text are retained, and a field can
+appear anywhere in a paragraph, heading, or table cell. As with other named inlines, one optional space after the
+keyword and attributes separates content; additional spaces belong to the content. Empty fields unparse as
+`{{fillin }}` or `{{fillin{width 3em} }}`, using the usual inline separator space without added placeholder text.
+
 ## Footnotes
 
 Footnotes use two parts: an inline marker and a matching `FOOTNOTE` block at the same indent level.

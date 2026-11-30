@@ -1722,6 +1722,7 @@ fn standard_inline_to_xml(pair: pest::iterators::Pair<'_, Rule>) -> XmlElement {
 
     let mut name = tag.as_str();
     match tag.as_str() {
+        "fillin" => name = "fillIn",
         "em" => {
             name = "inline";
             attrs

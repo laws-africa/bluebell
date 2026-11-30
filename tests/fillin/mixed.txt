@@ -1,0 +1,1 @@
+Before {{fillin.form.required{width calc(100% - 2ch)|title Name|status editorial|eId authored}  **Name** //surname// __initials__ {{^sup}} {{_sub}} {{>https://example.org link}} {{term{refersTo #name} term}} {{*editorial}} {{fillin{width unrestricted} nested}} after }} tail {{fillin **Other**}}. **Label {{fillin}}** tail {{>https://example.org {{fillin Link}}}}.

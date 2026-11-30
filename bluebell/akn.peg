@@ -502,7 +502,7 @@ grammar akn
 
   inline_close      <- '}}'
 
-  standard_inline_marker <- 'abbr' / 'def' / 'em' / 'inline' / 'term' / '-' / '+'
+  standard_inline_marker <- 'abbr' / 'def' / 'em' / 'fillin' / 'inline' / 'term' / '-' / '+'
 
   # ------------------------------------------------------------------------------
   # Terminals

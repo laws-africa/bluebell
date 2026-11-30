@@ -10,6 +10,36 @@ mod support;
 use support::{python_path, repo_path, unparse};
 
 #[test]
+fn fillin_mixed_content_is_schema_valid_and_roundtrips() {
+    let source = fs::read_to_string(repo_path("tests/fillin/form.txt")).unwrap();
+    let xml = parse_to_akn_xml(&source, DocumentRoot::Statement, "/akn/za/statement/2022/1")
+        .expect("Rust failed to parse fillin form");
+    assert_schema_valid(&xml, "fillin form");
+    let text = unparse(&xml).expect("XSLT failed to unparse fillin form");
+    let reparsed = parse_to_akn_xml(&text, DocumentRoot::Statement, "/akn/za/statement/2022/1")
+        .expect("Rust failed to reparse fillin form");
+    assert_eq!(xml, reparsed);
+
+    // The shared XML fixture includes text/tails, whitespace-only content and nested fields.
+    let fragment = fs::read_to_string(repo_path("tests/fillin/mixed.xml")).unwrap();
+    let text = unparse(&fragment).expect("XSLT failed to unparse fillin XML");
+    let parsed = parse_to_xml(&text, DocumentRoot::Line).unwrap();
+    let canonicalize = |xml: &str| {
+        Parser::default()
+            .parse_string(xml)
+            .unwrap()
+            .canonicalize(Default::default(), None)
+            .unwrap()
+    };
+    assert_eq!(canonicalize(&fragment), canonicalize(&parsed));
+    let canonical_text = unparse(&parsed).unwrap();
+    assert_eq!(
+        parsed,
+        parse_to_xml(&canonical_text, DocumentRoot::Line).unwrap()
+    );
+}
+
+#[test]
 fn proviso_xslt_unparses_and_reparses() {
     let source = "PROVISO 1 - Savings\n\n  This rule applies.\n\n";
     let xml = parse_to_xml(source, DocumentRoot::HierElementBlock)

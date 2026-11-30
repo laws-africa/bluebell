@@ -12,6 +12,63 @@ const ACT_TEXT: &str =
 const FRBR_URI: &str = "/akn/za/act/2022/1";
 
 #[wasm_bindgen_test]
+fn parses_fillin_fields_with_empty_and_mixed_content() {
+    let xml = bluebell_wasm::parse_to_xml(
+        "{{fillin}}{{fillin{width 3em}}} {{fillin Name}} {{fillin{width 8em} **Name**}}",
+        "line",
+        FRBR_URI,
+        None,
+        None,
+    )
+    .expect("fillin examples should parse");
+    assert!(xml.contains(r#"<fillIn eId="p_1__fillIn_1"/>"#), "{xml}");
+    assert!(
+        xml.contains(r#"<fillIn eId="p_1__fillIn_2" width="3em"/>"#),
+        "{xml}"
+    );
+    assert!(
+        xml.contains(r#"<fillIn eId="p_1__fillIn_3">Name</fillIn>"#),
+        "{xml}"
+    );
+    assert!(
+        xml.contains(r#"<fillIn eId="p_1__fillIn_4" width="8em"><b>Name</b></fillIn>"#),
+        "{xml}"
+    );
+}
+
+#[wasm_bindgen_test]
+fn preserves_fillin_shared_fixtures() {
+    for (text, root) in [
+        (include_str!("../../../tests/fillin/empty.txt"), "line"),
+        (include_str!("../../../tests/fillin/mixed.txt"), "line"),
+        (include_str!("../../../tests/fillin/literals.txt"), "line"),
+        (include_str!("../../../tests/fillin/form.txt"), "statement"),
+    ] {
+        let xml = bluebell_wasm::parse_to_xml(text, root, FRBR_URI, None, None)
+            .expect("shared fillin fixtures should parse");
+        assert!(xml.contains("<fillIn"), "{xml}");
+        assert!(!xml.contains("<fillin"), "{xml}");
+        if text.contains("fillinName") {
+            assert!(
+                xml.contains("{{FILLIN}} {{FILLIN Name}} {{fillIn Name}}"),
+                "{xml}"
+            );
+            assert!(xml.contains("{{fillin}}"), "{xml}");
+            assert!(xml.contains("literal {{fillin}} and **stars**"), "{xml}");
+            assert!(
+                xml.contains(r#"<fillIn eId="p_1__fillIn_2">Name</fillIn>"#),
+                "{xml}"
+            );
+            assert_eq!(xml.matches("<fillIn").count(), 6, "{xml}");
+        }
+        if text.contains("calc(") {
+            assert!(xml.contains(r#"width="calc(100% - 2ch)""#), "{xml}");
+            assert!(xml.contains("<b>Label <fillIn"), "{xml}");
+        }
+    }
+}
+
+#[wasm_bindgen_test]
 fn parses_a_small_act() {
     let xml = bluebell_wasm::parse_to_xml(ACT_TEXT, "act", FRBR_URI, None, None)
         .expect("a minimal act should parse successfully");
