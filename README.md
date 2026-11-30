@@ -129,6 +129,7 @@ For the current status, parity testing, and full command reference, see [crates/
 3. Build grammar changes with `make`, which runs our Makefile to compile the grammar
 4. Install the dev tools with `pip install -e '.[dev]'`
 5. Run all the test suites (Python, Rust, WASM) with: `poe test`
+6. For grammar or unparse changes, follow [Updating grammar consumers](RELEASING.md#updating-grammar-consumers) for Monaco, WASM and application updates.
 
 Common development commands are defined as [poe](https://poethepoet.natn.io/)
 tasks in `pyproject.toml`; run `poe` with no arguments to list them. The Python suite alone is just
