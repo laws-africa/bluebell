@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -579,6 +579,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fill-in-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fill-in Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1058,6 +1069,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fill-in-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fill-in Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1295,7 +1317,7 @@ ATTACHMENT &lt;heading&gt;
     multiple lines
 </code></pre></div>
 <h4 id="block-quotes">Block Quotes</h4>
-<div class="highlight"><pre><span></span><code>QUOTE{startQuote &quot;}
+<div class="highlight"><pre><span></span><code>QUOTE{startQuote "}
   Quoted material
 </code></pre></div>
 <h4 id="tables">Tables</h4>
@@ -1336,6 +1358,20 @@ span multiple lines.}}
 <h3 id="generic-inline-elements">Generic Inline Elements</h3>
 <div class="highlight"><pre><span></span><code>{{inline{name custom} text}}
 </code></pre></div>
+<h3 id="fill-in-fields">Fill-in Fields</h3>
+<p>Use the lowercase <code>fillin</code> keyword for Akoma Ntoso <code>&lt;fillIn&gt;</code> elements. Fields can be empty or contain text and nested
+inline markup (although how that is displayed is unclear), including other fields:</p>
+<div class="highlight"><pre><span></span><code>Name: {{fillin}}
+Date: {{fillin{width 3em}}}
+{{fillin Name}}
+{{fillin{width 8em} **Name**}}
+{{fillin.required{width 25%|title Applicant} {{fillin First}} //Last//}}
+</code></pre></div>
+<p>Classes and attributes use the normal inline syntax. <code>width</code> is an optional string preserved as authored; Bluebell does
+not interpret its units or decide how a field is displayed. Content and surrounding text are retained, and a field can
+appear anywhere in a paragraph, heading, or table cell. As with other named inlines, one optional space after the
+keyword and attributes separates content; additional spaces belong to the content. Empty fields unparse as
+<code>{{fillin }}</code> or <code>{{fillin{width 3em} }}</code>, using the usual inline separator space without added placeholder text.</p>
 <h2 id="footnotes">Footnotes</h2>
 <p>Footnotes use two parts: an inline marker and a matching <code>FOOTNOTE</code> block at the same indent level.</p>
 <div class="highlight"><pre><span></span><code>This sentence includes the {{^{{FOOTNOTE *}}}} marker.
@@ -1447,10 +1483,10 @@ SCHEDULE - First Schedule
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../js/demo.js"></script>
       

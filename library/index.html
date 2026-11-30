@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -600,12 +600,12 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">bluebell.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">AkomaNtosoParser</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">cobalt.uri</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrbrUri</span>
 
-<span class="n">frbr_uri</span> <span class="o">=</span> <span class="n">FrbrUri</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">&quot;/akn/za/act/2009/1&quot;</span><span class="p">)</span>
+<span class="n">frbr_uri</span> <span class="o">=</span> <span class="n">FrbrUri</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"/akn/za/act/2009/1"</span><span class="p">)</span>
 <span class="n">parser</span> <span class="o">=</span> <span class="n">AkomaNtosoParser</span><span class="p">(</span><span class="n">frbr_uri</span><span class="p">)</span>
-<span class="n">xml</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_to_xml</span><span class="p">(</span><span class="n">source_text</span><span class="p">,</span> <span class="s2">&quot;act&quot;</span><span class="p">)</span>
+<span class="n">xml</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_to_xml</span><span class="p">(</span><span class="n">source_text</span><span class="p">,</span> <span class="s2">"act"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="creating-a-parser">Creating a Parser</h2>
-<div class="highlight"><pre><span></span><code><span class="n">parser</span> <span class="o">=</span> <span class="n">AkomaNtosoParser</span><span class="p">(</span><span class="n">frbr_uri</span><span class="p">,</span> <span class="n">eid_prefix</span><span class="o">=</span><span class="s2">&quot;example&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">parser</span> <span class="o">=</span> <span class="n">AkomaNtosoParser</span><span class="p">(</span><span class="n">frbr_uri</span><span class="p">,</span> <span class="n">eid_prefix</span><span class="o">=</span><span class="s2">"example"</span><span class="p">)</span>
 </code></pre></div>
 <ul>
 <li><code>frbr_uri</code> must be a <code>cobalt.FrbrUri</code> describing the work you are converting.</li>
@@ -628,14 +628,14 @@ provide user-friendly feedback:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">bluebell.akn</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParseError</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">xml</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_to_xml</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">&quot;act&quot;</span><span class="p">)</span>
+    <span class="n">xml</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_to_xml</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"act"</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">ParseError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>  <span class="c1"># includes the failure line and expected tokens</span>
 </code></pre></div>
 <h2 id="converting-xml-back-to-text">Converting XML Back to Text</h2>
 <p><code>AkomaNtosoParser.unparse(xml)</code> applies the built-in XSLT (<code>bluebell/akn_text.xsl</code>) to generate editable text from an
 Akoma Ntoso document or fragment:</p>
-<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;act.xml&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"act.xml"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
     <span class="n">text</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">unparse</span><span class="p">(</span><span class="n">fh</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
 </code></pre></div>
 <p>This is useful for round-tripping content through Bluebell—parse user-edited text to XML, process it, and later turn the
@@ -689,10 +689,10 @@ XML back into a text representation for further editing.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../js/demo.js"></script>
       
