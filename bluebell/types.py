@@ -922,7 +922,7 @@ class StandardInline(Inline):
 
     @property
     def name(self):
-        return self.tag.text
+        return 'fillIn' if self.tag.text == 'fillin' else self.tag.text
 
     def to_dict(self):
         info = super().to_dict()

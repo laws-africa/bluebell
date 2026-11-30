@@ -8943,7 +8943,7 @@ class Grammar(object):
                     chunk3, max3 = None, self._offset + 6
                     if max3 <= self._input_size:
                         chunk3 = self._input[self._offset:max3]
-                    if chunk3 == 'inline':
+                    if chunk3 == 'fillin':
                         address0 = TreeNode(self._input[self._offset:self._offset + 6], self._offset, [])
                         self._offset = self._offset + 6
                     else:
@@ -8952,43 +8952,43 @@ class Grammar(object):
                             self._failure = self._offset
                             self._expected = []
                         if self._offset == self._failure:
-                            self._expected.append(('akn::standard_inline_marker', '\'inline\''))
+                            self._expected.append(('akn::standard_inline_marker', '\'fillin\''))
                     if address0 is FAILURE:
                         self._offset = index1
-                        chunk4, max4 = None, self._offset + 4
+                        chunk4, max4 = None, self._offset + 6
                         if max4 <= self._input_size:
                             chunk4 = self._input[self._offset:max4]
-                        if chunk4 == 'term':
-                            address0 = TreeNode(self._input[self._offset:self._offset + 4], self._offset, [])
-                            self._offset = self._offset + 4
+                        if chunk4 == 'inline':
+                            address0 = TreeNode(self._input[self._offset:self._offset + 6], self._offset, [])
+                            self._offset = self._offset + 6
                         else:
                             address0 = FAILURE
                             if self._offset > self._failure:
                                 self._failure = self._offset
                                 self._expected = []
                             if self._offset == self._failure:
-                                self._expected.append(('akn::standard_inline_marker', '\'term\''))
+                                self._expected.append(('akn::standard_inline_marker', '\'inline\''))
                         if address0 is FAILURE:
                             self._offset = index1
-                            chunk5, max5 = None, self._offset + 1
+                            chunk5, max5 = None, self._offset + 4
                             if max5 <= self._input_size:
                                 chunk5 = self._input[self._offset:max5]
-                            if chunk5 == '-':
-                                address0 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
-                                self._offset = self._offset + 1
+                            if chunk5 == 'term':
+                                address0 = TreeNode(self._input[self._offset:self._offset + 4], self._offset, [])
+                                self._offset = self._offset + 4
                             else:
                                 address0 = FAILURE
                                 if self._offset > self._failure:
                                     self._failure = self._offset
                                     self._expected = []
                                 if self._offset == self._failure:
-                                    self._expected.append(('akn::standard_inline_marker', '\'-\''))
+                                    self._expected.append(('akn::standard_inline_marker', '\'term\''))
                             if address0 is FAILURE:
                                 self._offset = index1
                                 chunk6, max6 = None, self._offset + 1
                                 if max6 <= self._input_size:
                                     chunk6 = self._input[self._offset:max6]
-                                if chunk6 == '+':
+                                if chunk6 == '-':
                                     address0 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                                     self._offset = self._offset + 1
                                 else:
@@ -8997,9 +8997,24 @@ class Grammar(object):
                                         self._failure = self._offset
                                         self._expected = []
                                     if self._offset == self._failure:
-                                        self._expected.append(('akn::standard_inline_marker', '\'+\''))
+                                        self._expected.append(('akn::standard_inline_marker', '\'-\''))
                                 if address0 is FAILURE:
                                     self._offset = index1
+                                    chunk7, max7 = None, self._offset + 1
+                                    if max7 <= self._input_size:
+                                        chunk7 = self._input[self._offset:max7]
+                                    if chunk7 == '+':
+                                        address0 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                        self._offset = self._offset + 1
+                                    else:
+                                        address0 = FAILURE
+                                        if self._offset > self._failure:
+                                            self._failure = self._offset
+                                            self._expected = []
+                                        if self._offset == self._failure:
+                                            self._expected.append(('akn::standard_inline_marker', '\'+\''))
+                                    if address0 is FAILURE:
+                                        self._offset = index1
         self._cache['standard_inline_marker'][index0] = (address0, self._offset)
         return address0
 

@@ -110,6 +110,28 @@ fn parity_cases() -> Vec<ParityCase> {
     let mut cases = discovered_roundtrip_text_cases();
     cases.extend(discovered_roundtrip_xml_cases());
 
+    for name in ["empty", "mixed", "literals", "form"] {
+        let (root, python_root) = if name == "form" {
+            (DocumentRoot::Statement, "statement")
+        } else {
+            (DocumentRoot::Line, "line")
+        };
+        cases.push(file_case(
+            format!("fillin-{name}"),
+            root,
+            python_root,
+            default_roundtrip_frbr_uri(root),
+            repo_path(&format!("tests/fillin/{name}.txt")),
+        ));
+    }
+    cases.push(xml_fixture_case(
+        "fillin-xml-mixed".to_string(),
+        DocumentRoot::Line,
+        "line",
+        default_roundtrip_frbr_uri(DocumentRoot::Line),
+        repo_path("tests/fillin/mixed.xml"),
+    ));
+
     cases.extend(focused_cases());
     cases
 }

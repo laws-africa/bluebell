@@ -188,7 +188,7 @@ footnote_ref = { inline_open ~ "FOOTNOTE" ~ space ~ (!inline_close ~ not_newline
 standard_inline = { inline_open ~ standard_inline_marker ~ block_attrs? ~ " "? ~ (!inline_close ~ inline_nested)* ~ inline_close }
 inline_open = { "{{" }
 inline_close = { "}}" }
-standard_inline_marker = { "abbr" | "def" | "em" | "inline" | "term" | "-" | "+" }
+standard_inline_marker = { "abbr" | "def" | "em" | "fillin" | "inline" | "term" | "-" | "+" }
 
 eol = { newline ~ empty_line* }
 empty_line = { newline }

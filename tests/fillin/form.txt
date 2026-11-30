@@ -1,0 +1,11 @@
+Name: {{fillin{width 8em} **Name**}}; address: {{fillin}} after the field.
+
+TABLE.form
+  TR
+    TH
+      Applicant
+    TC
+      {{fillin.input{width 25%} Name}} / {{fillin{width 3em}}}
+  TR
+    TC
+      Signed {{fillin {{fillin}} {{fillin  initials }} }} on {{fillin{width auto}}}.

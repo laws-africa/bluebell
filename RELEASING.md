@@ -43,6 +43,38 @@ published).
    - https://pypi.org/p/bluebell-akn-rs
    - https://www.npmjs.com/package/@lawsafrica/bluebell-wasm
 
+## Updating grammar consumers
+
+A parser release alone does not update the browser editor. For a grammar or
+XML-to-text change, check each consumer before considering the feature available:
+
+| Consumer | What to update |
+|---|---|
+| `bluebell-akn` | Update the reference grammar/parser and regenerate the Python parser with `make`. Keep `bluebell/akn_text.xsl` in sync so the new markup also unparses. |
+| `bluebell-akn-rs` and `@lawsafrica/bluebell-wasm` | Update the Rust grammar and XML construction to match Python exactly, with shared parity and WASM tests. Publish these with the same version as `bluebell-akn`, using the release workflow above. |
+| [`@lawsafrica/bluebell-monaco`](https://github.com/laws-africa/bluebell-monaco) | Update the Monarch inline/keyword rules in `src/language.js`. Regenerate its bundled unparse stylesheet, `src/xslt.js`, using `./update-xslt-from-bluebell.sh /path/to/bluebell/bluebell/akn_text.xsl`; do not hand-edit the generated XSL. Test and release Monaco separately. |
+| Applications such as Indigo | Update the Python and npm dependency pins/lockfiles for the artifacts they actually use, then rebuild browser assets. A server-side parser update does not replace a bundled WASM parser, Monaco grammar or unparse stylesheet. |
+
+When a new AKN element also needs display or editing behavior, update the shared
+HTML/PDF renderers and editor conversion/preservation in Indigo, and the HTML
+styles in Law Widgets as needed. Those are separate packages and releases;
+parsing support does not provide rendering or editor round trips automatically.
+
+Bluebell's [Monaco update workflow](.github/workflows/update-bluebell-monaco.yml)
+runs after `bluebell/akn_text.xsl` changes reach `main`. It dispatches Monaco's
+XSL update workflow, which generates a separate stylesheet-update PR. Confirm
+that PR was created, tested and merged before releasing Monaco. This automation
+only synchronizes the unparse stylesheet: **Monaco grammar/tokenizer changes
+must be made explicitly**. Changes on a feature branch have not reached this
+automation; regenerate against that checkout when testing coordinated PRs.
+
+For example, adding `fillin` requires Python/Rust/WASM parse parity, the generic
+inline unparse mapping, Monaco's lowercase inline keyword and refreshed bundled
+XSL, then renderer/editor support and application dependency updates. Include
+at least one example in `tests/roundtrip/`; its text fixtures are also discovered
+by the Rust/Python parity suite. Run the required suites in each changed package
+and verify a document round trip in the consuming editor.
+
 ## What the workflow publishes
 
 - **`bluebell-akn`**: sdist + pure wheel via `python -m build`, uploaded with PyPI trusted publishing (GitHub

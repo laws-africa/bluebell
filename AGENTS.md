@@ -64,6 +64,23 @@ change, or new language feature, update the Rust port by following this loop:
 
 6. Re-run the full verification set before declaring the Rust port updated.
 
+## Downstream Grammar Consumers
+
+A grammar or unparse change must also account for packages outside this repo.
+Follow [Updating grammar consumers](RELEASING.md#updating-grammar-consumers):
+
+- Keep Python, Rust and WASM parsing in parity and add a regular round-trip fixture.
+- Update bluebell-monaco's Monarch rules in `src/language.js` for new keywords.
+- Regenerate its `src/xslt.js` from `bluebell/akn_text.xsl` using Monaco's script.
+  The upstream dispatch workflow automates only that XSL synchronization after
+  changes merge to main; it does not update the Monaco grammar.
+- Release the relevant packages, then update consumer pins/lockfiles and rebuild
+  application assets. Include shared renderer/editor and Law Widgets changes
+  when introducing a new AKN element that needs display or editing support.
+
+Do not describe a new grammar feature as available in the editor merely because
+Python parsing passes; check the browser parser, tokenizer and unparser too.
+
 ## Required Verification
 
 From the repository root:
