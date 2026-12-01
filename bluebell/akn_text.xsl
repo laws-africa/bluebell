@@ -1107,7 +1107,9 @@
       </xsl:otherwise>
     </xsl:choose>
     <xsl:call-template name="block-attrs" />
-    <xsl:text> </xsl:text>
+    <!-- Only separate the marker from content; preserve whitespace-only
+         content and inlines containing only nested elements too. -->
+    <xsl:if test="node()"><xsl:text> </xsl:text></xsl:if>
     <xsl:apply-templates>
       <xsl:with-param name="indent" select="$indent" />
     </xsl:apply-templates>
