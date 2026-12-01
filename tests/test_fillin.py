@@ -28,16 +28,16 @@ class FillInTestCase(ParserSupport, TestCase):
 
     def test_canonical_forms(self):
         cases = [
-            ('{{fillin}}', '<fillIn/>', '{{fillin }}'),
-            ('{{fillin{width 3em}}}', '<fillIn width="3em"/>', '{{fillin{width 3em} }}'),
+            ('{{fillin}}', '<fillIn/>', '{{fillin}}'),
+            ('{{fillin{width 3em}}}', '<fillIn width="3em"/>', '{{fillin{width 3em}}}'),
             ('{{fillin Name}}', '<fillIn>Name</fillIn>', '{{fillin Name}}'),
             ('{{fillinName}}', '<fillIn>Name</fillIn>', '{{fillin Name}}'),
             ('{{fillin{width 8em} **Name**}}', '<fillIn width="8em"><b>Name</b></fillIn>',
              '{{fillin{width 8em} **Name**}}'),
-            ('{{fillin }}', '<fillIn/>', '{{fillin }}'),
+            ('{{fillin }}', '<fillIn/>', '{{fillin}}'),
             ('{{fillin   }}', '<fillIn>  </fillIn>', '{{fillin   }}'),
             ('{{fillin  Name }}', '<fillIn> Name </fillIn>', '{{fillin  Name }}'),
-            ('{{fillin{width }}}', '<fillIn width=""/>', '{{fillin{width } }}'),
+            ('{{fillin{width }}}', '<fillIn width=""/>', '{{fillin{width }}}'),
         ]
         for source, field_xml, canonical in cases:
             with self.subTest(source=source):
@@ -76,8 +76,24 @@ class FillInTestCase(ParserSupport, TestCase):
     def test_xml_unparse_parse_preserves_mixed_content_and_whitespace(self):
         xml = etree.fromstring((FIXTURES / 'mixed.xml').read_bytes())
         unparsed = self.parser.unparse(xml)
-        self.assertIn('{{fillin{width 3em} }}', unparsed)
+        self.assertIn('{{fillin{width 3em}}}', unparsed)
         self.assertIn('{{fillin   }}', unparsed)
         self.assertIn('{{fillin //Other//}}', unparsed)
         self.assertIn(r'\{\{fillin\}\}', unparsed)
         self.assert_xml_equal(xml, self.parser.parse_to_xml(unparsed, 'line'))
+
+    def test_generic_empty_inline_spacing(self):
+        for tag, attrs, marker in [
+            ('abbr', '', 'abbr'), ('def', '', 'def'),
+            ('term', '', 'term'), ('inline', ' name="em"', 'em'),
+            ('ins', '', '+'), ('del', '', '-'), ('fillIn', '', 'fillin'),
+        ]:
+            for content, suffix in [('', ''), ('Name', ' Name'),
+                                    ('  ', '   '), ('<b>Name</b>', ' **Name**')]:
+                with self.subTest(tag=tag, content=content):
+                    xml = etree.fromstring(
+                        f'<p xmlns="{NS}"><{tag}{attrs}>{content}</{tag}></p>')
+                    # The stylesheet already strips whitespace-only abbr nodes.
+                    expected_suffix = '' if tag == 'abbr' and content == '  ' else suffix
+                    self.assertEqual('{{' + marker + expected_suffix + '}}\n\n',
+                                     self.parser.unparse(xml))

@@ -19,7 +19,7 @@ SEC.section{status editorial} 1
   TABLE
     TR.row{status editorial}
       TC
-        cell text {{fillin{width 3em} }}
+        cell text {{fillin{width 3em}}}
 
   note ref {{FOOTNOTE 1}}
 
