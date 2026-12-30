@@ -467,6 +467,18 @@ fn focused_cases() -> Vec<ParityCase> {
             "DECISION\nhello",
         ),
         text_case(
+            "inline-attributed-remarks-and-refs",
+            DocumentRoot::Statement,
+            "statement",
+            "P {{remark.note{type translation} **Hello**\nworld}} {{remark{status undefined|type caption}  text}} {{ref.local{href #sec_1|status translated} **section** 1}} {{ref.empty}} {{*.note}} {{>./file link}}",
+        ),
+        text_case(
+            "inline-double-bold",
+            DocumentRoot::Statement,
+            "statement",
+            r"P ****Notice**s** and ****One**** and **two****three** and \*\*literal\*\*",
+        ),
+        text_case(
             "inline-refs-images-remarks",
             DocumentRoot::Statement,
             "statement",

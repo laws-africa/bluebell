@@ -12,6 +12,22 @@ const ACT_TEXT: &str =
 const FRBR_URI: &str = "/akn/za/act/2022/1";
 
 #[wasm_bindgen_test]
+fn preserves_inline_attributes_and_nested_bold() {
+    let xml = bluebell_wasm::parse_to_xml(
+        "{{remark{type translation} ****Notice**s**\n{{ref.local{href #sec_1} section 1}}}}",
+        "line",
+        FRBR_URI,
+        None,
+        None,
+    )
+    .expect("attributed inline markup should parse");
+    assert!(
+        xml.contains(r##"<remark status="editorial" type="translation"><b><b>Notice</b>s</b><br/><ref class="local" eId="p_1__ref_1" href="#sec_1">section 1</ref></remark>"##),
+        "{xml}"
+    );
+}
+
+#[wasm_bindgen_test]
 fn parses_fillin_fields_with_empty_and_mixed_content() {
     let xml = bluebell_wasm::parse_to_xml(
         "{{fillin}}{{fillin{width 3em}}} {{fillin Name}} {{fillin{width 8em} **Name**}}",

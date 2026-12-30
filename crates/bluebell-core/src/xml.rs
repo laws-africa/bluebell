@@ -1597,7 +1597,7 @@ fn collect_inline_nodes_inner(pair: pest::iterators::Pair<'_, Rule>, nodes: &mut
         | Rule::not_newline
         | Rule::marker
         | Rule::num_content => push_text(nodes, unescaped(pair.as_str())),
-        Rule::bold => nodes.push(XmlNode::Element(
+        Rule::double_bold | Rule::bold => nodes.push(XmlNode::Element(
             XmlElement::new("b").children_nodes(collect_inline_nodes_from_children(pair)),
         )),
         Rule::italics => nodes.push(XmlNode::Element(
@@ -1648,7 +1648,8 @@ fn image_to_xml(text: &str) -> XmlElement {
 
 fn remark_to_xml(pair: pest::iterators::Pair<'_, Rule>) -> XmlElement {
     let span = pair.as_span();
-    let inner_start = span.start() + "{{*".len();
+    let inner_start = span.start() + "{{".len();
+    let mut remark = XmlElement::new("remark").attr("status", "editorial");
     let inner_end = span.end().saturating_sub("}}".len());
     let mut cursor = inner_start;
     let mut nodes = Vec::new();
@@ -1658,15 +1659,20 @@ fn remark_to_xml(pair: pest::iterators::Pair<'_, Rule>) -> XmlElement {
         if child_span.end() <= inner_start || child_span.start() >= inner_end {
             continue;
         }
+        if child.as_rule() == Rule::remark_marker {
+            for attrs in child.into_inner() {
+                remark.attrs.extend(block_attrs_to_map(attrs));
+            }
+            cursor = child_span.end();
+            continue;
+        }
         push_remark_gap_breaks(&mut nodes, child_span.start().saturating_sub(cursor));
         collect_inline_nodes_inner(child, &mut nodes);
         cursor = child_span.end();
     }
     push_remark_gap_breaks(&mut nodes, inner_end.saturating_sub(cursor));
 
-    XmlElement::new("remark")
-        .attr("status", "editorial")
-        .children_nodes(merge_adjacent_text(nodes))
+    remark.children_nodes(merge_adjacent_text(nodes))
 }
 
 fn push_remark_gap_breaks(nodes: &mut Vec<XmlNode>, bytes: usize) {
@@ -1731,6 +1737,9 @@ fn standard_inline_to_xml(pair: pest::iterators::Pair<'_, Rule>) -> XmlElement {
         }
         "+" => name = "ins",
         "-" => name = "del",
+        "ref" => {
+            attrs.entry("href".to_string()).or_insert_with(String::new);
+        }
         "abbr" => {
             attrs.entry("title".to_string()).or_insert_with(String::new);
         }

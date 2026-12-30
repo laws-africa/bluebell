@@ -33,52 +33,43 @@ class InlineTestCase(ParserSupport, TestCase):
 """, xml)
 
     def test_double_bold(self):
-        """ double inlines are not supported """
-        tree = self.parse("""
-****Notice**s**
-""", 'line')
-
-        self.assertDictEqual({
-            'type': 'content',
-            'name': 'p',
+        tree = self.parse("****Notice**s**", 'line')
+        self.assertEqual([{
+            'type': 'inline',
+            'name': 'b',
             'children': [
-                {
-                    'type': 'text',
-                    'value': '*',
-                },
-                {
-                    'type': 'inline',
-                    'name': 'b',
-                    'children': [
-                        {
-                            'type': 'text',
-                            'value': '*',
-                        },
-                        {
-                            'type': 'text',
-                            'value': 'Notice',
-                        },
-                    ],
-                },
-                {
-                    'type': 'text',
-                    'value': 's',
-                },
-                {
-                    'type': 'text',
-                    'value': '*',
-                },
-                {
-                    'type': 'text',
-                    'value': '*',
-                },
+                {'type': 'inline', 'name': 'b', 'children': [{'type': 'text', 'value': 'Notice'}]},
+                {'type': 'text', 'value': 's'},
             ],
-        }, tree.to_dict())
-
+        }], tree.to_dict()['children'])
         xml = self.tostring(self.to_xml(tree.to_dict()))
+        self.assertIn('<b><b>Notice</b>s</b>', xml)
 
-        self.assertEqual("""<p xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" eId="p_1">*<b>*Notice</b>s**</p>
-""", xml)
+    def test_bold_boundaries(self):
+        tree = self.parse(r"****One**** and **two****three** and \*\*literal\*\*", 'line')
+        xml = self.tostring(self.to_xml(tree.to_dict()))
+        self.assertIn('<b><b>One</b></b> and <b>two</b><b>three</b> and **literal**', xml)
+
+    def test_remark_attributes(self):
+        tree = self.parse("{{remark.note{type translation} **Hello**\nworld}}", 'line')
+        xml = self.tostring(self.to_xml(tree.to_dict()))
+        self.assertIn('<remark class="note" status="editorial" type="translation"><b>Hello</b><br/>world</remark>', xml)
+
+    def test_remark_explicit_status(self):
+        tree = self.parse("{{remark{status undefined|type caption}  text}}", 'line')
+        xml = self.tostring(self.to_xml(tree.to_dict()))
+        self.assertIn('<remark status="undefined" type="caption"> text</remark>', xml)
+
+    def test_ref_attributes(self):
+        tree = self.parse("See {{ref.local{href #sec_1|status translated} **section** 1}} and {{ref.empty}}.", 'line')
+        xml = self.tostring(self.to_xml(tree.to_dict()))
+        self.assertIn('<ref class="local" eId="p_1__ref_1" href="#sec_1" status="translated"><b>section</b> 1</ref>', xml)
+        self.assertIn('<ref class="empty" eId="p_1__ref_2" href=""/>', xml)
+
+    def test_shorthand_content_is_not_an_attribute(self):
+        tree = self.parse("{{*.note}} and {{>./file link}} and {{reference}}", 'line')
+        xml = self.tostring(self.to_xml(tree.to_dict()))
+        self.assertIn('<remark status="editorial">.note</remark> and <ref eId="p_1__ref_1" href="./file">link</ref> and {{reference}}', xml)
 
     def test_multiline_remark(self):
         tree = self.parse("""

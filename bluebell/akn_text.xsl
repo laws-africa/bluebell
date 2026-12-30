@@ -789,6 +789,7 @@
     <xsl:variable name="attrs" select="@*[local-name() != 'eId' and local-name() != 'class' and local-name() != 'by'
                   and (local-name() != 'name' or . != local-name(parent::a:*))
                   and not(parent::a:inline and local-name() = 'name' and . = 'em')
+                  and not(parent::a:remark and local-name() = 'status' and . = 'editorial')
                   and not(parent::a:authorialNote and local-name() = 'marker')
                   and not(parent::a:authorialNote and local-name() = 'placement' and . = 'bottom')]" />
     <xsl:if test="$attrs">
@@ -978,7 +979,14 @@
   <xsl:template match="a:remark">
     <xsl:param name="indent">0</xsl:param>
 
-    <xsl:text>{{*</xsl:text>
+    <xsl:choose>
+      <xsl:when test="@*[local-name() != 'eId' and not(local-name() = 'status' and . = 'editorial')]">
+        <xsl:text>{{remark</xsl:text>
+        <xsl:call-template name="block-attrs" />
+        <xsl:if test="node()"><xsl:text> </xsl:text></xsl:if>
+      </xsl:when>
+      <xsl:otherwise><xsl:text>{{*</xsl:text></xsl:otherwise>
+    </xsl:choose>
     <xsl:apply-templates>
       <xsl:with-param name="indent" select="$indent" />
     </xsl:apply-templates>
@@ -1085,7 +1093,10 @@
   </xsl:template>
 
   <!-- general inlines that follow a common pattern -->
-  <xsl:template match="a:abbr | a:def | a:term | a:inline | a:ins | a:del | a:fillIn">
+  <xsl:template match="a:abbr | a:def | a:term | a:inline | a:ins | a:del | a:fillIn
+                       | a:ref[@*[local-name() != 'href' and local-name() != 'eId']]
+                       | a:*[self::a:b or self::a:i or self::a:u or self::a:sup or self::a:sub]
+                            [@*[local-name() != 'eId']]">
     <xsl:param name="indent">0</xsl:param>
 
     <xsl:text>{{</xsl:text>

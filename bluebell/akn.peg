@@ -448,12 +448,16 @@ grammar akn
   # inlines that ARE nested, and so we must guard against the closing }}
   inline_nested     <- [^*/_{\n\\}]+ / escape / (!'}}' inline_marker / [^\n]) <InlineText>
 
-  inline_marker     <- bold / footnote_ref / image / italics / ref / remark / sup / sub / standard_inline / underline
+  inline_marker     <- double_bold / bold / footnote_ref / image / italics / ref / remark / sup / sub / standard_inline / underline
 
   # escape anything with a single backslash (double here because it needs to be escaped itself)
   escape            <- '\\' [^\n]
 
-  # special case inlines that can't logically contain themselves, and so their openers and closers are symmetric
+  # Symmetric delimiters normally stop at the next matching marker. Only
+  # nest bold when the two openers are adjacent and both closers exist.
+
+                     # ****Notice**s**
+  double_bold       <- '**' first:bold content:(!'**' inline)* '**' <DoubleBold>
 
                      # **foo**
   bold              <- '**' content:(!'**' inline)+ '**' <Bold>
@@ -474,7 +478,8 @@ grammar akn
                      # multiple lines}}
                      #
                      # Note that indents and dedents are explicitly disallowed
-  remark            <- inline_open '*' content:(!inline_close !indent !dedent content:([\n] / inline_nested))+ inline_close <Remark>
+  remark            <- inline_open marker:('*' !inline_close / 'remark' &[.{] attrs:block_attrs ' '?)
+                       content:(!inline_close !indent !dedent content:([\n] / inline_nested))* inline_close <Remark>
 
   # special inlines
 
@@ -503,6 +508,7 @@ grammar akn
   inline_close      <- '}}'
 
   standard_inline_marker <- 'abbr' / 'def' / 'em' / 'fillin' / 'inline' / 'term' / '-' / '+'
+                          / ('ref' / 'b' / 'i' / 'u' / 'sup' / 'sub') &[.{]
 
   # ------------------------------------------------------------------------------
   # Terminals
