@@ -200,6 +200,13 @@ LONGTITLE The long title of an Act
 Apart from a few shorthand formats (`**bold**`, `//italics//`, `__underline__`, `{{^superscript}}`, `{{_subscript}}`),
 inline markup uses `{{ ... }}` blocks. Nest inline elements freely within paragraphs, headings, and list items.
 
+When two bold markers open together, both must close. For example, `****Notice**s**` produces
+`<b><b>Notice</b>s</b>`. Adjacent spans such as `**one****two**` remain separate.
+
+To add classes or attributes to a shorthand inline, use its element name followed by a class or an attribute block,
+for example `{{b.important Note}}` or `{{sup{status editorial} 2}}`. This works for `b`, `i`, `u`, `sup`, `sub`,
+`remark` and `ref`. One space separates the marker and attributes from the content.
+
 ### Abbreviations
 
 ```
@@ -213,7 +220,12 @@ inline markup uses `{{ ... }}` blocks. Nest inline elements freely within paragr
 
 A {{*remark may
 span multiple lines.}}
+
+{{remark.note{type translation} Translated from the original.}}
 ```
+
+Remarks default to `status="editorial"`. The named form accepts an explicit status and the AKN remark types
+`sceneDescription`, `phenomenon`, `caption` and `translation`.
 
 ### Emphasis
 
@@ -231,6 +243,7 @@ span multiple lines.}}
 
 ```
 {{>https://example.com link text}}
+{{ref.local{href #sec_1|status translated} section 1}}
 ```
 
 ### Terms

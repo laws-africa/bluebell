@@ -21,6 +21,11 @@ SEC.section{status editorial} 1
       TC
         cell text {{fillin{width 3em}}}
 
+  {{remark.note{type translation} ****Notice**s**
+  See {{ref.local{href #sec_1} section 1}}.}}
+
+  {{b.strong Bold}} {{i.emphasis Italic}} {{u.mark Underlined}} {{sup.high 2}} {{sub.low n}}
+
   note ref {{FOOTNOTE 1}}
 
   FOOTNOTE.note{status editorial} 1

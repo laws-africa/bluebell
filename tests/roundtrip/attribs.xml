@@ -36,6 +36,10 @@
         <content>
           <p class="cls" eId="sec_1__p_1">just class</p>
           <p class="cls" eId="sec_1__p_2" style="background-color:blue">class and attribs</p>
+          <p eId="sec_1__p_3">See <ref class="local" eId="sec_1__p_3__ref_1" href="#sec_2" status="translated"><b><b>Notice</b>s</b></ref>.</p>
+          <p eId="sec_1__p_4">
+            <remark class="note" status="editorial" type="translation">First<br/>second</remark>
+          </p>
         </content>
       </section>
       <section eId="sec_2">

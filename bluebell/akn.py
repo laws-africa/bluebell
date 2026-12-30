@@ -707,7 +707,9 @@ class TreeNode90(TreeNode):
 class TreeNode91(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode91, self).__init__(text, offset, elements)
-        self.content = elements[1]
+        self.first = elements[1]
+        self.bold = elements[1]
+        self.content = elements[2]
 
 
 class TreeNode92(TreeNode):
@@ -743,85 +745,79 @@ class TreeNode96(TreeNode):
 class TreeNode97(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode97, self).__init__(text, offset, elements)
-        self.inline_open = elements[0]
-        self.content = elements[2]
-        self.inline_close = elements[3]
+        self.content = elements[1]
 
 
 class TreeNode98(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode98, self).__init__(text, offset, elements)
-        self.content = elements[3]
+        self.inline = elements[1]
 
 
 class TreeNode99(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode99, self).__init__(text, offset, elements)
         self.inline_open = elements[0]
-        self.href = elements[3]
-        self.content = elements[4]
-        self.inline_close = elements[5]
+        self.marker = elements[1]
+        self.content = elements[2]
+        self.inline_close = elements[3]
 
 
 class TreeNode100(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode100, self).__init__(text, offset, elements)
-        self.inline_open = elements[0]
-        self.content = elements[2]
-        self.inline_close = elements[3]
+        self.attrs = elements[2]
+        self.block_attrs = elements[2]
 
 
 class TreeNode101(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode101, self).__init__(text, offset, elements)
-        self.inline_nested = elements[1]
+        self.content = elements[3]
 
 
 class TreeNode102(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode102, self).__init__(text, offset, elements)
         self.inline_open = elements[0]
-        self.content = elements[2]
-        self.inline_close = elements[3]
+        self.href = elements[3]
+        self.content = elements[4]
+        self.inline_close = elements[5]
 
 
 class TreeNode103(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode103, self).__init__(text, offset, elements)
-        self.inline_nested = elements[1]
+        self.inline_open = elements[0]
+        self.content = elements[2]
+        self.inline_close = elements[3]
 
 
 class TreeNode104(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode104, self).__init__(text, offset, elements)
-        self.inline_open = elements[0]
-        self.href = elements[2]
-        self.content = elements[4]
-        self.inline_close = elements[5]
+        self.inline_nested = elements[1]
 
 
 class TreeNode105(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode105, self).__init__(text, offset, elements)
-        self.inline_nested = elements[1]
+        self.inline_open = elements[0]
+        self.content = elements[2]
+        self.inline_close = elements[3]
 
 
 class TreeNode106(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode106, self).__init__(text, offset, elements)
-        self.inline_open = elements[0]
-        self.space = elements[2]
-        self.marker = elements[3]
-        self.inline_close = elements[4]
+        self.inline_nested = elements[1]
 
 
 class TreeNode107(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode107, self).__init__(text, offset, elements)
         self.inline_open = elements[0]
-        self.tag = elements[1]
-        self.standard_inline_marker = elements[1]
-        self.attrs = elements[2]
+        self.href = elements[2]
         self.content = elements[4]
         self.inline_close = elements[5]
 
@@ -835,18 +831,44 @@ class TreeNode108(TreeNode):
 class TreeNode109(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode109, self).__init__(text, offset, elements)
-        self.newline = elements[0]
+        self.inline_open = elements[0]
+        self.space = elements[2]
+        self.marker = elements[3]
+        self.inline_close = elements[4]
 
 
 class TreeNode110(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode110, self).__init__(text, offset, elements)
-        self.eol = elements[1]
+        self.inline_open = elements[0]
+        self.tag = elements[1]
+        self.standard_inline_marker = elements[1]
+        self.attrs = elements[2]
+        self.content = elements[4]
+        self.inline_close = elements[5]
 
 
 class TreeNode111(TreeNode):
     def __init__(self, text, offset, elements):
         super(TreeNode111, self).__init__(text, offset, elements)
+        self.inline_nested = elements[1]
+
+
+class TreeNode112(TreeNode):
+    def __init__(self, text, offset, elements):
+        super(TreeNode112, self).__init__(text, offset, elements)
+        self.newline = elements[0]
+
+
+class TreeNode113(TreeNode):
+    def __init__(self, text, offset, elements):
+        super(TreeNode113, self).__init__(text, offset, elements)
+        self.eol = elements[1]
+
+
+class TreeNode114(TreeNode):
+    def __init__(self, text, offset, elements):
+        super(TreeNode114, self).__init__(text, offset, elements)
         self.eol = elements[1]
 
 
@@ -864,11 +886,13 @@ class Grammar(object):
     REGEX_8 = re.compile('^[^*/_{\\n\\\\}]')
     REGEX_9 = re.compile('^[^\\n]')
     REGEX_10 = re.compile('^[^\\n]')
-    REGEX_11 = re.compile('^[\\n]')
-    REGEX_12 = re.compile('^[^ \\n]')
-    REGEX_13 = re.compile('^[^\\n]')
-    REGEX_14 = re.compile('^[^ \\n]')
-    REGEX_15 = re.compile('^[^\\n]')
+    REGEX_11 = re.compile('^[.{]')
+    REGEX_12 = re.compile('^[\\n]')
+    REGEX_13 = re.compile('^[^ \\n]')
+    REGEX_14 = re.compile('^[^\\n]')
+    REGEX_15 = re.compile('^[^ \\n]')
+    REGEX_16 = re.compile('^[^\\n]')
+    REGEX_17 = re.compile('^[.{]')
 
     def _read_root(self):
         address0, index0 = FAILURE, self._offset
@@ -7512,36 +7536,39 @@ class Grammar(object):
             self._offset = cached[1]
             return cached[0]
         index1 = self._offset
-        address0 = self._read_bold()
+        address0 = self._read_double_bold()
         if address0 is FAILURE:
             self._offset = index1
-            address0 = self._read_footnote_ref()
+            address0 = self._read_bold()
             if address0 is FAILURE:
                 self._offset = index1
-                address0 = self._read_image()
+                address0 = self._read_footnote_ref()
                 if address0 is FAILURE:
                     self._offset = index1
-                    address0 = self._read_italics()
+                    address0 = self._read_image()
                     if address0 is FAILURE:
                         self._offset = index1
-                        address0 = self._read_ref()
+                        address0 = self._read_italics()
                         if address0 is FAILURE:
                             self._offset = index1
-                            address0 = self._read_remark()
+                            address0 = self._read_ref()
                             if address0 is FAILURE:
                                 self._offset = index1
-                                address0 = self._read_sup()
+                                address0 = self._read_remark()
                                 if address0 is FAILURE:
                                     self._offset = index1
-                                    address0 = self._read_sub()
+                                    address0 = self._read_sup()
                                     if address0 is FAILURE:
                                         self._offset = index1
-                                        address0 = self._read_standard_inline()
+                                        address0 = self._read_sub()
                                         if address0 is FAILURE:
                                             self._offset = index1
-                                            address0 = self._read_underline()
+                                            address0 = self._read_standard_inline()
                                             if address0 is FAILURE:
                                                 self._offset = index1
+                                                address0 = self._read_underline()
+                                                if address0 is FAILURE:
+                                                    self._offset = index1
         self._cache['inline_marker'][index0] = (address0, self._offset)
         return address0
 
@@ -7596,6 +7623,125 @@ class Grammar(object):
             address0 = TreeNode(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         self._cache['escape'][index0] = (address0, self._offset)
+        return address0
+
+    def _read_double_bold(self):
+        address0, index0 = FAILURE, self._offset
+        cached = self._cache['double_bold'].get(index0)
+        if cached:
+            self._offset = cached[1]
+            return cached[0]
+        index1, elements0 = self._offset, []
+        address1 = FAILURE
+        chunk0, max0 = None, self._offset + 2
+        if max0 <= self._input_size:
+            chunk0 = self._input[self._offset:max0]
+        if chunk0 == '**':
+            address1 = TreeNode(self._input[self._offset:self._offset + 2], self._offset, [])
+            self._offset = self._offset + 2
+        else:
+            address1 = FAILURE
+            if self._offset > self._failure:
+                self._failure = self._offset
+                self._expected = []
+            if self._offset == self._failure:
+                self._expected.append(('akn::double_bold', '\'**\''))
+        if address1 is not FAILURE:
+            elements0.append(address1)
+            address2 = FAILURE
+            address2 = self._read_bold()
+            if address2 is not FAILURE:
+                elements0.append(address2)
+                address3 = FAILURE
+                index2, elements1, address4 = self._offset, [], None
+                while True:
+                    index3, elements2 = self._offset, []
+                    address5 = FAILURE
+                    index4 = self._offset
+                    chunk1, max1 = None, self._offset + 2
+                    if max1 <= self._input_size:
+                        chunk1 = self._input[self._offset:max1]
+                    if chunk1 == '**':
+                        address5 = TreeNode(self._input[self._offset:self._offset + 2], self._offset, [])
+                        self._offset = self._offset + 2
+                    else:
+                        address5 = FAILURE
+                        if self._offset > self._failure:
+                            self._failure = self._offset
+                            self._expected = []
+                        if self._offset == self._failure:
+                            self._expected.append(('akn::double_bold', '\'**\''))
+                    self._offset = index4
+                    if address5 is FAILURE:
+                        address5 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                        self._offset = self._offset
+                    else:
+                        address5 = FAILURE
+                    if address5 is not FAILURE:
+                        elements2.append(address5)
+                        address6 = FAILURE
+                        address6 = self._read_inline()
+                        if address6 is not FAILURE:
+                            elements2.append(address6)
+                        else:
+                            elements2 = None
+                            self._offset = index3
+                    else:
+                        elements2 = None
+                        self._offset = index3
+                    if elements2 is None:
+                        address4 = FAILURE
+                    else:
+                        address4 = TreeNode92(self._input[index3:self._offset], index3, elements2)
+                        self._offset = self._offset
+                    if address4 is not FAILURE:
+                        elements1.append(address4)
+                    else:
+                        break
+                if len(elements1) >= 0:
+                    address3 = TreeNode(self._input[index2:self._offset], index2, elements1)
+                    self._offset = self._offset
+                else:
+                    address3 = FAILURE
+                if address3 is not FAILURE:
+                    elements0.append(address3)
+                    address7 = FAILURE
+                    chunk2, max2 = None, self._offset + 2
+                    if max2 <= self._input_size:
+                        chunk2 = self._input[self._offset:max2]
+                    if chunk2 == '**':
+                        address7 = TreeNode(self._input[self._offset:self._offset + 2], self._offset, [])
+                        self._offset = self._offset + 2
+                    else:
+                        address7 = FAILURE
+                        if self._offset > self._failure:
+                            self._failure = self._offset
+                            self._expected = []
+                        if self._offset == self._failure:
+                            self._expected.append(('akn::double_bold', '\'**\''))
+                    if address7 is not FAILURE:
+                        elements0.append(address7)
+                    else:
+                        elements0 = None
+                        self._offset = index1
+                else:
+                    elements0 = None
+                    self._offset = index1
+            else:
+                elements0 = None
+                self._offset = index1
+        else:
+            elements0 = None
+            self._offset = index1
+        if elements0 is None:
+            address0 = FAILURE
+        else:
+            address0 = TreeNode91(self._input[index1:self._offset], index1, elements0)
+            self._offset = self._offset
+        if address0 is not FAILURE:
+            cls0 = type(address0)
+            address0.__class__ = type(cls0.__name__ + 'DoubleBold', (cls0, self._types.DoubleBold), {})
+        self._cache['double_bold'][index0] = (address0, self._offset)
         return address0
 
     def _read_bold(self):
@@ -7661,7 +7807,7 @@ class Grammar(object):
                 if elements2 is None:
                     address3 = FAILURE
                 else:
-                    address3 = TreeNode92(self._input[index3:self._offset], index3, elements2)
+                    address3 = TreeNode94(self._input[index3:self._offset], index3, elements2)
                     self._offset = self._offset
                 if address3 is not FAILURE:
                     elements1.append(address3)
@@ -7702,7 +7848,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode91(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode93(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -7773,7 +7919,7 @@ class Grammar(object):
                 if elements2 is None:
                     address3 = FAILURE
                 else:
-                    address3 = TreeNode94(self._input[index3:self._offset], index3, elements2)
+                    address3 = TreeNode96(self._input[index3:self._offset], index3, elements2)
                     self._offset = self._offset
                 if address3 is not FAILURE:
                     elements1.append(address3)
@@ -7814,7 +7960,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode93(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode95(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -7885,7 +8031,7 @@ class Grammar(object):
                 if elements2 is None:
                     address3 = FAILURE
                 else:
-                    address3 = TreeNode96(self._input[index3:self._offset], index3, elements2)
+                    address3 = TreeNode98(self._input[index3:self._offset], index3, elements2)
                     self._offset = self._offset
                 if address3 is not FAILURE:
                     elements1.append(address3)
@@ -7926,7 +8072,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode95(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode97(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -7946,112 +8092,224 @@ class Grammar(object):
         if address1 is not FAILURE:
             elements0.append(address1)
             address2 = FAILURE
+            index2 = self._offset
+            index3, elements1 = self._offset, []
+            address3 = FAILURE
             chunk0, max0 = None, self._offset + 1
             if max0 <= self._input_size:
                 chunk0 = self._input[self._offset:max0]
             if chunk0 == '*':
-                address2 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                address3 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                 self._offset = self._offset + 1
             else:
-                address2 = FAILURE
+                address3 = FAILURE
                 if self._offset > self._failure:
                     self._failure = self._offset
                     self._expected = []
                 if self._offset == self._failure:
                     self._expected.append(('akn::remark', '\'*\''))
-            if address2 is not FAILURE:
-                elements0.append(address2)
-                address3 = FAILURE
-                index2, elements1, address4 = self._offset, [], None
-                while True:
-                    index3, elements2 = self._offset, []
+            if address3 is not FAILURE:
+                elements1.append(address3)
+                address4 = FAILURE
+                index4 = self._offset
+                address4 = self._read_inline_close()
+                self._offset = index4
+                if address4 is FAILURE:
+                    address4 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                    self._offset = self._offset
+                else:
+                    address4 = FAILURE
+                if address4 is not FAILURE:
+                    elements1.append(address4)
+                else:
+                    elements1 = None
+                    self._offset = index3
+            else:
+                elements1 = None
+                self._offset = index3
+            if elements1 is None:
+                address2 = FAILURE
+            else:
+                address2 = TreeNode(self._input[index3:self._offset], index3, elements1)
+                self._offset = self._offset
+            if address2 is FAILURE:
+                self._offset = index2
+                index5, elements2 = self._offset, []
+                address5 = FAILURE
+                chunk1, max1 = None, self._offset + 6
+                if max1 <= self._input_size:
+                    chunk1 = self._input[self._offset:max1]
+                if chunk1 == 'remark':
+                    address5 = TreeNode(self._input[self._offset:self._offset + 6], self._offset, [])
+                    self._offset = self._offset + 6
+                else:
                     address5 = FAILURE
-                    index4 = self._offset
-                    address5 = self._read_inline_close()
-                    self._offset = index4
-                    if address5 is FAILURE:
-                        address5 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                    if self._offset > self._failure:
+                        self._failure = self._offset
+                        self._expected = []
+                    if self._offset == self._failure:
+                        self._expected.append(('akn::remark', '\'remark\''))
+                if address5 is not FAILURE:
+                    elements2.append(address5)
+                    address6 = FAILURE
+                    index6 = self._offset
+                    chunk2, max2 = None, self._offset + 1
+                    if max2 <= self._input_size:
+                        chunk2 = self._input[self._offset:max2]
+                    if chunk2 is not None and Grammar.REGEX_11.search(chunk2):
+                        address6 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                        self._offset = self._offset + 1
+                    else:
+                        address6 = FAILURE
+                        if self._offset > self._failure:
+                            self._failure = self._offset
+                            self._expected = []
+                        if self._offset == self._failure:
+                            self._expected.append(('akn::remark', '[.{]'))
+                    self._offset = index6
+                    if address6 is not FAILURE:
+                        address6 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
                         self._offset = self._offset
                     else:
-                        address5 = FAILURE
-                    if address5 is not FAILURE:
-                        elements2.append(address5)
                         address6 = FAILURE
-                        index5 = self._offset
-                        address6 = self._read_indent()
+                    if address6 is not FAILURE:
+                        elements2.append(address6)
+                        address7 = FAILURE
+                        address7 = self._read_block_attrs()
+                        if address7 is not FAILURE:
+                            elements2.append(address7)
+                            address8 = FAILURE
+                            index7 = self._offset
+                            chunk3, max3 = None, self._offset + 1
+                            if max3 <= self._input_size:
+                                chunk3 = self._input[self._offset:max3]
+                            if chunk3 == ' ':
+                                address8 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                self._offset = self._offset + 1
+                            else:
+                                address8 = FAILURE
+                                if self._offset > self._failure:
+                                    self._failure = self._offset
+                                    self._expected = []
+                                if self._offset == self._failure:
+                                    self._expected.append(('akn::remark', '\' \''))
+                            if address8 is FAILURE:
+                                address8 = TreeNode(self._input[index7:index7], index7, [])
+                                self._offset = index7
+                            if address8 is not FAILURE:
+                                elements2.append(address8)
+                            else:
+                                elements2 = None
+                                self._offset = index5
+                        else:
+                            elements2 = None
+                            self._offset = index5
+                    else:
+                        elements2 = None
                         self._offset = index5
-                        if address6 is FAILURE:
-                            address6 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                else:
+                    elements2 = None
+                    self._offset = index5
+                if elements2 is None:
+                    address2 = FAILURE
+                else:
+                    address2 = TreeNode100(self._input[index5:self._offset], index5, elements2)
+                    self._offset = self._offset
+                if address2 is FAILURE:
+                    self._offset = index2
+            if address2 is not FAILURE:
+                elements0.append(address2)
+                address9 = FAILURE
+                index8, elements3, address10 = self._offset, [], None
+                while True:
+                    index9, elements4 = self._offset, []
+                    address11 = FAILURE
+                    index10 = self._offset
+                    address11 = self._read_inline_close()
+                    self._offset = index10
+                    if address11 is FAILURE:
+                        address11 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                        self._offset = self._offset
+                    else:
+                        address11 = FAILURE
+                    if address11 is not FAILURE:
+                        elements4.append(address11)
+                        address12 = FAILURE
+                        index11 = self._offset
+                        address12 = self._read_indent()
+                        self._offset = index11
+                        if address12 is FAILURE:
+                            address12 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
                             self._offset = self._offset
                         else:
-                            address6 = FAILURE
-                        if address6 is not FAILURE:
-                            elements2.append(address6)
-                            address7 = FAILURE
-                            index6 = self._offset
-                            address7 = self._read_dedent()
-                            self._offset = index6
-                            if address7 is FAILURE:
-                                address7 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                            address12 = FAILURE
+                        if address12 is not FAILURE:
+                            elements4.append(address12)
+                            address13 = FAILURE
+                            index12 = self._offset
+                            address13 = self._read_dedent()
+                            self._offset = index12
+                            if address13 is FAILURE:
+                                address13 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
                                 self._offset = self._offset
                             else:
-                                address7 = FAILURE
-                            if address7 is not FAILURE:
-                                elements2.append(address7)
-                                address8 = FAILURE
-                                index7 = self._offset
-                                chunk1, max1 = None, self._offset + 1
-                                if max1 <= self._input_size:
-                                    chunk1 = self._input[self._offset:max1]
-                                if chunk1 is not None and Grammar.REGEX_11.search(chunk1):
-                                    address8 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                address13 = FAILURE
+                            if address13 is not FAILURE:
+                                elements4.append(address13)
+                                address14 = FAILURE
+                                index13 = self._offset
+                                chunk4, max4 = None, self._offset + 1
+                                if max4 <= self._input_size:
+                                    chunk4 = self._input[self._offset:max4]
+                                if chunk4 is not None and Grammar.REGEX_12.search(chunk4):
+                                    address14 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                                     self._offset = self._offset + 1
                                 else:
-                                    address8 = FAILURE
+                                    address14 = FAILURE
                                     if self._offset > self._failure:
                                         self._failure = self._offset
                                         self._expected = []
                                     if self._offset == self._failure:
                                         self._expected.append(('akn::remark', '[\\n]'))
-                                if address8 is FAILURE:
-                                    self._offset = index7
-                                    address8 = self._read_inline_nested()
-                                    if address8 is FAILURE:
-                                        self._offset = index7
-                                if address8 is not FAILURE:
-                                    elements2.append(address8)
+                                if address14 is FAILURE:
+                                    self._offset = index13
+                                    address14 = self._read_inline_nested()
+                                    if address14 is FAILURE:
+                                        self._offset = index13
+                                if address14 is not FAILURE:
+                                    elements4.append(address14)
                                 else:
-                                    elements2 = None
-                                    self._offset = index3
+                                    elements4 = None
+                                    self._offset = index9
                             else:
-                                elements2 = None
-                                self._offset = index3
+                                elements4 = None
+                                self._offset = index9
                         else:
-                            elements2 = None
-                            self._offset = index3
+                            elements4 = None
+                            self._offset = index9
                     else:
-                        elements2 = None
-                        self._offset = index3
-                    if elements2 is None:
-                        address4 = FAILURE
+                        elements4 = None
+                        self._offset = index9
+                    if elements4 is None:
+                        address10 = FAILURE
                     else:
-                        address4 = TreeNode98(self._input[index3:self._offset], index3, elements2)
+                        address10 = TreeNode101(self._input[index9:self._offset], index9, elements4)
                         self._offset = self._offset
-                    if address4 is not FAILURE:
-                        elements1.append(address4)
+                    if address10 is not FAILURE:
+                        elements3.append(address10)
                     else:
                         break
-                if len(elements1) >= 1:
-                    address3 = TreeNode(self._input[index2:self._offset], index2, elements1)
+                if len(elements3) >= 0:
+                    address9 = TreeNode(self._input[index8:self._offset], index8, elements3)
                     self._offset = self._offset
                 else:
-                    address3 = FAILURE
-                if address3 is not FAILURE:
-                    elements0.append(address3)
                     address9 = FAILURE
-                    address9 = self._read_inline_close()
-                    if address9 is not FAILURE:
-                        elements0.append(address9)
+                if address9 is not FAILURE:
+                    elements0.append(address9)
+                    address15 = FAILURE
+                    address15 = self._read_inline_close()
+                    if address15 is not FAILURE:
+                        elements0.append(address15)
                     else:
                         elements0 = None
                         self._offset = index1
@@ -8067,7 +8325,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode97(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode99(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -8129,7 +8387,7 @@ class Grammar(object):
                             chunk1, max1 = None, self._offset + 1
                             if max1 <= self._input_size:
                                 chunk1 = self._input[self._offset:max1]
-                            if chunk1 is not None and Grammar.REGEX_12.search(chunk1):
+                            if chunk1 is not None and Grammar.REGEX_13.search(chunk1):
                                 address7 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                                 self._offset = self._offset + 1
                             else:
@@ -8182,7 +8440,7 @@ class Grammar(object):
                                 chunk2, max2 = None, self._offset + 1
                                 if max2 <= self._input_size:
                                     chunk2 = self._input[self._offset:max2]
-                                if chunk2 is not None and Grammar.REGEX_13.search(chunk2):
+                                if chunk2 is not None and Grammar.REGEX_14.search(chunk2):
                                     address11 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                                     self._offset = self._offset + 1
                                 else:
@@ -8241,7 +8499,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode99(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode102(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -8304,7 +8562,7 @@ class Grammar(object):
                     if elements2 is None:
                         address4 = FAILURE
                     else:
-                        address4 = TreeNode101(self._input[index3:self._offset], index3, elements2)
+                        address4 = TreeNode104(self._input[index3:self._offset], index3, elements2)
                         self._offset = self._offset
                     if address4 is not FAILURE:
                         elements1.append(address4)
@@ -8336,7 +8594,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode100(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode103(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -8399,7 +8657,7 @@ class Grammar(object):
                     if elements2 is None:
                         address4 = FAILURE
                     else:
-                        address4 = TreeNode103(self._input[index3:self._offset], index3, elements2)
+                        address4 = TreeNode106(self._input[index3:self._offset], index3, elements2)
                         self._offset = self._offset
                     if address4 is not FAILURE:
                         elements1.append(address4)
@@ -8431,7 +8689,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode102(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode105(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -8485,7 +8743,7 @@ class Grammar(object):
                         chunk1, max1 = None, self._offset + 1
                         if max1 <= self._input_size:
                             chunk1 = self._input[self._offset:max1]
-                        if chunk1 is not None and Grammar.REGEX_14.search(chunk1):
+                        if chunk1 is not None and Grammar.REGEX_15.search(chunk1):
                             address6 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                             self._offset = self._offset + 1
                         else:
@@ -8567,7 +8825,7 @@ class Grammar(object):
                             if elements4 is None:
                                 address9 = FAILURE
                             else:
-                                address9 = TreeNode105(self._input[index7:self._offset], index7, elements4)
+                                address9 = TreeNode108(self._input[index7:self._offset], index7, elements4)
                                 self._offset = self._offset
                             if address9 is not FAILURE:
                                 elements3.append(address9)
@@ -8605,7 +8863,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode104(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode107(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -8663,7 +8921,7 @@ class Grammar(object):
                             chunk1, max1 = None, self._offset + 1
                             if max1 <= self._input_size:
                                 chunk1 = self._input[self._offset:max1]
-                            if chunk1 is not None and Grammar.REGEX_15.search(chunk1):
+                            if chunk1 is not None and Grammar.REGEX_16.search(chunk1):
                                 address7 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
                                 self._offset = self._offset + 1
                             else:
@@ -8719,7 +8977,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode106(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode109(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -8798,7 +9056,7 @@ class Grammar(object):
                             if elements2 is None:
                                 address6 = FAILURE
                             else:
-                                address6 = TreeNode108(self._input[index5:self._offset], index5, elements2)
+                                address6 = TreeNode111(self._input[index5:self._offset], index5, elements2)
                                 self._offset = self._offset
                             if address6 is not FAILURE:
                                 elements1.append(address6)
@@ -8836,7 +9094,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode107(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode110(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         if address0 is not FAILURE:
             cls0 = type(address0)
@@ -9015,6 +9273,137 @@ class Grammar(object):
                                             self._expected.append(('akn::standard_inline_marker', '\'+\''))
                                     if address0 is FAILURE:
                                         self._offset = index1
+                                        index2, elements0 = self._offset, []
+                                        address1 = FAILURE
+                                        index3 = self._offset
+                                        chunk8, max8 = None, self._offset + 3
+                                        if max8 <= self._input_size:
+                                            chunk8 = self._input[self._offset:max8]
+                                        if chunk8 == 'ref':
+                                            address1 = TreeNode(self._input[self._offset:self._offset + 3], self._offset, [])
+                                            self._offset = self._offset + 3
+                                        else:
+                                            address1 = FAILURE
+                                            if self._offset > self._failure:
+                                                self._failure = self._offset
+                                                self._expected = []
+                                            if self._offset == self._failure:
+                                                self._expected.append(('akn::standard_inline_marker', '\'ref\''))
+                                        if address1 is FAILURE:
+                                            self._offset = index3
+                                            chunk9, max9 = None, self._offset + 1
+                                            if max9 <= self._input_size:
+                                                chunk9 = self._input[self._offset:max9]
+                                            if chunk9 == 'b':
+                                                address1 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                                self._offset = self._offset + 1
+                                            else:
+                                                address1 = FAILURE
+                                                if self._offset > self._failure:
+                                                    self._failure = self._offset
+                                                    self._expected = []
+                                                if self._offset == self._failure:
+                                                    self._expected.append(('akn::standard_inline_marker', '\'b\''))
+                                            if address1 is FAILURE:
+                                                self._offset = index3
+                                                chunk10, max10 = None, self._offset + 1
+                                                if max10 <= self._input_size:
+                                                    chunk10 = self._input[self._offset:max10]
+                                                if chunk10 == 'i':
+                                                    address1 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                                    self._offset = self._offset + 1
+                                                else:
+                                                    address1 = FAILURE
+                                                    if self._offset > self._failure:
+                                                        self._failure = self._offset
+                                                        self._expected = []
+                                                    if self._offset == self._failure:
+                                                        self._expected.append(('akn::standard_inline_marker', '\'i\''))
+                                                if address1 is FAILURE:
+                                                    self._offset = index3
+                                                    chunk11, max11 = None, self._offset + 1
+                                                    if max11 <= self._input_size:
+                                                        chunk11 = self._input[self._offset:max11]
+                                                    if chunk11 == 'u':
+                                                        address1 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                                        self._offset = self._offset + 1
+                                                    else:
+                                                        address1 = FAILURE
+                                                        if self._offset > self._failure:
+                                                            self._failure = self._offset
+                                                            self._expected = []
+                                                        if self._offset == self._failure:
+                                                            self._expected.append(('akn::standard_inline_marker', '\'u\''))
+                                                    if address1 is FAILURE:
+                                                        self._offset = index3
+                                                        chunk12, max12 = None, self._offset + 3
+                                                        if max12 <= self._input_size:
+                                                            chunk12 = self._input[self._offset:max12]
+                                                        if chunk12 == 'sup':
+                                                            address1 = TreeNode(self._input[self._offset:self._offset + 3], self._offset, [])
+                                                            self._offset = self._offset + 3
+                                                        else:
+                                                            address1 = FAILURE
+                                                            if self._offset > self._failure:
+                                                                self._failure = self._offset
+                                                                self._expected = []
+                                                            if self._offset == self._failure:
+                                                                self._expected.append(('akn::standard_inline_marker', '\'sup\''))
+                                                        if address1 is FAILURE:
+                                                            self._offset = index3
+                                                            chunk13, max13 = None, self._offset + 3
+                                                            if max13 <= self._input_size:
+                                                                chunk13 = self._input[self._offset:max13]
+                                                            if chunk13 == 'sub':
+                                                                address1 = TreeNode(self._input[self._offset:self._offset + 3], self._offset, [])
+                                                                self._offset = self._offset + 3
+                                                            else:
+                                                                address1 = FAILURE
+                                                                if self._offset > self._failure:
+                                                                    self._failure = self._offset
+                                                                    self._expected = []
+                                                                if self._offset == self._failure:
+                                                                    self._expected.append(('akn::standard_inline_marker', '\'sub\''))
+                                                            if address1 is FAILURE:
+                                                                self._offset = index3
+                                        if address1 is not FAILURE:
+                                            elements0.append(address1)
+                                            address2 = FAILURE
+                                            index4 = self._offset
+                                            chunk14, max14 = None, self._offset + 1
+                                            if max14 <= self._input_size:
+                                                chunk14 = self._input[self._offset:max14]
+                                            if chunk14 is not None and Grammar.REGEX_17.search(chunk14):
+                                                address2 = TreeNode(self._input[self._offset:self._offset + 1], self._offset, [])
+                                                self._offset = self._offset + 1
+                                            else:
+                                                address2 = FAILURE
+                                                if self._offset > self._failure:
+                                                    self._failure = self._offset
+                                                    self._expected = []
+                                                if self._offset == self._failure:
+                                                    self._expected.append(('akn::standard_inline_marker', '[.{]'))
+                                            self._offset = index4
+                                            if address2 is not FAILURE:
+                                                address2 = TreeNode(self._input[self._offset:self._offset], self._offset, [])
+                                                self._offset = self._offset
+                                            else:
+                                                address2 = FAILURE
+                                            if address2 is not FAILURE:
+                                                elements0.append(address2)
+                                            else:
+                                                elements0 = None
+                                                self._offset = index2
+                                        else:
+                                            elements0 = None
+                                            self._offset = index2
+                                        if elements0 is None:
+                                            address0 = FAILURE
+                                        else:
+                                            address0 = TreeNode(self._input[index2:self._offset], index2, elements0)
+                                            self._offset = self._offset
+                                        if address0 is FAILURE:
+                                            self._offset = index1
         self._cache['standard_inline_marker'][index0] = (address0, self._offset)
         return address0
 
@@ -9053,7 +9442,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode109(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode112(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         self._cache['eol'][index0] = (address0, self._offset)
         return address0
@@ -9159,7 +9548,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode110(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode113(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         self._cache['indent'][index0] = (address0, self._offset)
         return address0
@@ -9200,7 +9589,7 @@ class Grammar(object):
         if elements0 is None:
             address0 = FAILURE
         else:
-            address0 = TreeNode111(self._input[index1:self._offset], index1, elements0)
+            address0 = TreeNode114(self._input[index1:self._offset], index1, elements0)
             self._offset = self._offset
         self._cache['dedent'][index0] = (address0, self._offset)
         return address0

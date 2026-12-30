@@ -830,6 +830,13 @@ class Bold(SymmetricInline):
     name = 'b'
 
 
+class DoubleBold(Bold):
+    def to_dict(self):
+        info = super().to_dict()
+        info['children'].insert(0, self.first.to_dict())
+        return info
+
+
 class Italics(SymmetricInline):
     name = 'i'
 
@@ -848,7 +855,11 @@ class Sub(Inline):
 
 class Remark(Inline):
     name = 'remark'
-    default_attribs = {'status': 'editorial'}
+
+    def get_attribs(self):
+        attrs = self.marker.attrs.to_dict() if hasattr(self.marker, 'attrs') else {}
+        attrs.setdefault('status', 'editorial')
+        return attrs
 
     def to_dict(self):
         kids = []
@@ -916,6 +927,7 @@ class StandardInline(Inline):
     """
     default_attribs = {
         'abbr': {'title': ''},
+        'ref': {'href': ''},
         'term': {'refersTo': ''},
         'inline': {'name': 'inline'},
     }
